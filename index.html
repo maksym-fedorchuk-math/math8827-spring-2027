@@ -16,6 +16,7 @@ figure{margin:0;color:var(--wine);width:100%;max-width:22rem;justify-self:center
 .chapter{display:grid;grid-template-columns:1fr 2fr;gap:1rem 3rem;border-bottom:1px solid var(--rule);padding:2.2rem 0}.chapter h2{font-size:1.85rem;font-weight:normal;margin:0;letter-spacing:-.03em;line-height:1.2}.labels{color:var(--wine);display:block;margin-bottom:.45rem}.chapter p{margin:0;color:var(--soft);font-size:1.12rem;max-width:43rem}footer{padding:1.4rem 0 2.7rem;color:var(--soft);font-size:.85rem}
 @media(max-width:42rem){.wrap{width:calc(100% - 2rem)}.mast{align-items:baseline;flex-wrap:wrap;padding:1.1rem 0}.nav{gap:.9rem}.hero{grid-template-columns:1fr;gap:1.15rem;padding:2.8rem 0 1.75rem}figure{max-width:13rem}.chapter{grid-template-columns:1fr;padding:1.6rem 0}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.genus-controls{display:grid;grid-template-columns:auto minmax(3.75rem,1fr) 1ch;gap:.65rem;align-items:center;max-width:15rem;margin:.65rem auto 0;color:var(--soft);font:.8rem var(--sans)}.genus-controls[hidden]{display:none}.genus-controls input{min-width:0;width:100%;accent-color:var(--wine)}.genus-controls input:focus-visible{outline:2px solid var(--wine);outline-offset:2px}.genus-controls output{font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -34,14 +35,19 @@ figure{margin:0;color:var(--wine);width:100%;max-width:22rem;justify-self:center
       <p class="dedication">The last course (of the Age of Romance).</p>
     </div>
     <figure>
-      <svg viewBox="0 0 370 248" role="img" aria-labelledby="curve-title curve-desc">
-        <title id="curve-title">An irreducible curve with a node</title>
-        <desc id="curve-desc">A stylized curve crossing itself transversely at one marked point.</desc>
-        <path d="M45 124h280M185 22v204" fill="none" stroke="#cdbbaf" stroke-dasharray="2 6" stroke-width="1.25"/>
-        <path d="M185 124C131 59 64 35 44 94C19 168 100 227 185 124C252 43 338 55 330 135C324 213 250 201 185 124Z" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round"/>
-        <circle cx="185" cy="124" r="3.8" fill="currentColor"/>
+      <svg viewBox="0 0 370 200" role="img" aria-labelledby="curve-title curve-desc">
+        <title id="curve-title">A rational curve with 5 nodes</title>
+        <desc id="curve-desc">A schematic drawing of an irreducible rational curve with 5 marked transverse self-crossings.</desc>
+        <path d="M16 122h338" fill="none" stroke="#cdbbaf" stroke-dasharray="2 6" stroke-width="1.25"/>
+        <path id="curve-path" d="M 19 122 L 24.304 122 C 35.783 122, 41.522 130.609, 53 122 C 75.957 104.783, 75.957 76.087, 53 71.783 C 30.043 76.087, 30.043 104.783, 53 122 C 64.478 130.609, 70.217 122, 81.696 122 L 90.304 122 C 101.783 122, 107.522 130.609, 119 122 C 141.957 104.783, 141.957 76.087, 119 71.783 C 96.043 76.087, 96.043 104.783, 119 122 C 130.478 130.609, 136.217 122, 147.696 122 L 156.304 122 C 167.783 122, 173.522 130.609, 185 122 C 207.957 104.783, 207.957 76.087, 185 71.783 C 162.043 76.087, 162.043 104.783, 185 122 C 196.478 130.609, 202.217 122, 213.696 122 L 222.304 122 C 233.783 122, 239.522 130.609, 251 122 C 273.957 104.783, 273.957 76.087, 251 71.783 C 228.043 76.087, 228.043 104.783, 251 122 C 262.478 130.609, 268.217 122, 279.696 122 L 288.304 122 C 299.783 122, 305.522 130.609, 317 122 C 339.957 104.783, 339.957 76.087, 317 71.783 C 294.043 76.087, 294.043 104.783, 317 122 C 328.478 130.609, 334.217 122, 345.696 122 L 351 122 C 371 122, 364 171, 327 174 C 255 181, 109 181, 44 174 C 6 170, -1 122, 19 122 Z" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round"/>
+        <g id="curve-nodes" fill="currentColor"><circle cx="53" cy="122" r="3.15"/><circle cx="119" cy="122" r="3.15"/><circle cx="185" cy="122" r="3.15"/><circle cx="251" cy="122" r="3.15"/><circle cx="317" cy="122" r="3.15"/></g>
       </svg>
-      <figcaption>A curve with one node, schematically.</figcaption>
+      <figcaption>An irreducible rational <i>g</i>-nodal curve, schematically. Its normalization is ℙ<sup>1</sup>.</figcaption>
+      <div class="genus-controls" id="genus-controls" hidden>
+        <label for="genus">Nodes (<i>g</i>)</label>
+        <input id="genus" type="range" min="1" max="8" value="5">
+        <output for="genus" id="genus-output">5</output>
+      </div>
     </figure>
   </section>
   <dl class="details">
@@ -71,5 +77,27 @@ figure{margin:0;color:var(--wine);width:100%;max-width:22rem;justify-self:center
 </main>
 <footer>MATH8827 · Spring 2027 · Boston College</footer>
 </div>
+<script>
+(() => {
+ const fn = function carve(g){ const rnd=n=>Number(n.toFixed(3));const step=g>1?264/(g-1):264;const s=Math.min(1.55,step/46), y=122;let d=`M 19 ${y}`,nodes="";for(let i=0;i<g;i++){const x=g===1?185:53+i*step,u=k=>rnd(x+s*k),v=k=>rnd(y+s*k);d+=` L ${u(-20)} ${y} C ${u(-12)} ${y}, ${u(-8)} ${v(6)}, ${u(0)} ${y} C ${u(16)} ${v(-12)}, ${u(16)} ${v(-32)}, ${u(0)} ${v(-35)} C ${u(-16)} ${v(-32)}, ${u(-16)} ${v(-12)}, ${u(0)} ${y} C ${u(8)} ${v(6)}, ${u(12)} ${y}, ${u(20)} ${y}`;nodes+=`<circle cx="${u(0)}" cy="${y}" r="3.15"/>`;}return [d+` L 351 ${y} C 371 ${y}, 364 171, 327 174 C 255 181, 109 181, 44 174 C 6 170, -1 ${y}, 19 ${y} Z`,nodes];};
+ const control = document.querySelector('#genus');
+ const path = document.querySelector('#curve-path');
+ const nodes = document.querySelector('#curve-nodes');
+ const title = document.querySelector('#curve-title');
+ const desc = document.querySelector('#curve-desc');
+ function draw() {
+   const g = Number(control.value), label = g === 1 ? 'node' : 'nodes';
+   const [d, circles] = fn(g);
+   path.setAttribute('d', d);
+   nodes.innerHTML = circles;
+   title.textContent = 'A rational curve with ' + g + ' ' + label;
+   desc.textContent = 'A schematic drawing of an irreducible rational curve with ' + g + ' marked transverse self-crossings.';
+   document.querySelector('#genus-output').value = g;
+ }
+ control.addEventListener('input', draw);
+ document.querySelector('#genus-controls').hidden = false;
+ draw();
+})();
+</script>
 </body>
 </html>
