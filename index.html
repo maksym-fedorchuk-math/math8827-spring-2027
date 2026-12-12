@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="MATH8827: Algebraic Geometry 2.0. An overview of moduli of curves. Spring 2027, Boston College.">
+<title>MATH8827 | Algebraic Geometry 2.0 | Spring 2027</title>
+<style>
+:root{color-scheme:light;--paper:#f9f5ec;--ink:#2d2022;--soft:#665348;--rule:#d9caba;--wine:#772e3d;--serif:Georgia,'Times New Roman',serif;--sans:system-ui,-apple-system,sans-serif}
+*,*::before,*::after{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.55}
+.wrap{width:min(71rem,100% - 5rem);margin-inline:auto}a{color:var(--wine);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}a:focus-visible{outline:2px solid var(--wine);outline-offset:4px}.skip{position:absolute;left:1rem;top:-5rem;background:var(--paper);padding:.5rem 1rem}.skip:focus{top:1rem}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1.6rem;border-bottom:1px solid var(--rule);padding:1.65rem 0}.meta,.eyebrow,.nav,.labels,dt{font:600 .72rem/1.4 var(--sans);text-transform:uppercase;letter-spacing:.13em}.meta{color:var(--wine)}.nav{display:flex;gap:1.4rem;flex-wrap:wrap}.nav a{text-decoration:none}.nav a:hover{text-decoration:underline}
+.hero{display:grid;grid-template-columns:1.45fr .8fr;gap:2.3rem;align-items:center;padding:clamp(3.4rem,8vw,7.3rem) 0 3.5rem}.eyebrow{color:var(--wine);margin:0 0 1.2rem}h1{font-weight:normal;font-size:clamp(2.8rem,6.5vw,6.1rem);line-height:.98;letter-spacing:-.065em;margin:0;text-wrap:balance}.subtitle{font-size:clamp(1.25rem,2.4vw,2rem);margin:1.05rem 0 0}.dedication{font-style:italic;color:var(--soft);font-size:clamp(1.05rem,1.7vw,1.35rem);margin:.38rem 0 0}
+figure{margin:0;color:var(--wine);width:100%;max-width:22rem;justify-self:center}figure svg{width:100%;height:auto;display:block}figcaption{text-align:center;margin-top:.2rem;color:var(--soft);font-size:.83rem;font-style:italic}
+.details{display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;padding:1rem 0 1.35rem;margin:0;border-block:1px solid var(--rule)}dt{color:var(--soft)}dd{font-size:1.13rem;margin:.25rem 0 0}
+.chapter{display:grid;grid-template-columns:1fr 2fr;gap:1rem 3rem;border-bottom:1px solid var(--rule);padding:2.2rem 0}.chapter h2{font-size:1.85rem;font-weight:normal;margin:0;letter-spacing:-.03em;line-height:1.2}.labels{color:var(--wine);display:block;margin-bottom:.45rem}.chapter p{margin:0;color:var(--soft);font-size:1.12rem;max-width:43rem}footer{padding:1.4rem 0 2.7rem;color:var(--soft);font-size:.85rem}
+@media(max-width:42rem){.wrap{width:calc(100% - 2rem)}.mast{align-items:baseline;flex-wrap:wrap;padding:1.1rem 0}.nav{gap:.9rem}.hero{grid-template-columns:1fr;gap:1.15rem;padding:2.8rem 0 1.75rem}figure{max-width:13rem}.chapter{grid-template-columns:1fr;padding:1.6rem 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="mast">
+  <span class="meta">Boston College · Mathematics</span>
+  <nav class="nav" aria-label="Course sections"><a href="#overview">Overview</a><a href="#schedule">Schedule</a><a href="#materials">Materials</a></nav>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="course-title">
+    <div>
+      <p class="eyebrow">MATH8827 · Spring 2027</p>
+      <h1 id="course-title">Algebraic<br>Geometry 2.0</h1>
+      <p class="subtitle">An overview of moduli of curves</p>
+      <p class="dedication">The last course (of the Age of Romance).</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 370 248" role="img" aria-labelledby="curve-title curve-desc">
+        <title id="curve-title">An irreducible curve with a node</title>
+        <desc id="curve-desc">A stylized curve crossing itself transversely at one marked point.</desc>
+        <path d="M45 124h280M185 22v204" fill="none" stroke="#cdbbaf" stroke-dasharray="2 6" stroke-width="1.25"/>
+        <path d="M185 124C131 59 64 35 44 94C19 168 100 227 185 124C252 43 338 55 330 135C324 213 250 201 185 124Z" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round"/>
+        <circle cx="185" cy="124" r="3.8" fill="currentColor"/>
+      </svg>
+      <figcaption>A curve with one node, schematically.</figcaption>
+    </figure>
+  </section>
+  <dl class="details">
+    <div><dt>Instructor</dt><dd><a href="https://www.bc.edu/bc-web/schools/morrissey/departments/math/people/faculty-directory/maksym-fedorchuk.html">Maksym Fedorchuk</a></dd></div>
+    <div><dt>Term</dt><dd>Spring 2027</dd></div>
+  </dl>
+  <section class="chapter" id="overview">
+    <h2><span class="labels">01</span>Overview</h2>
+    <p>How do we organize algebraic curves into families? What happens when a smooth curve degenerates? This course is an overview of the moduli of curves, from smooth curves to stable nodal curves and the geometry of their moduli spaces.</p>
+  </section>
+  <section class="chapter" id="schedule">
+    <h2><span class="labels">02</span>Schedule</h2>
+    <p>Meeting times and the lecture schedule have not been posted yet.</p>
+  </section>
+  <section class="chapter" id="materials">
+    <h2><span class="labels">03</span>Materials</h2>
+    <p>The syllabus, readings, and course materials will be posted here as they become available.</p>
+  </section>
+</main>
+<footer>MATH8827 · Spring 2027 · Boston College</footer>
+</div>
+</body>
+</html>
